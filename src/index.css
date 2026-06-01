@@ -125,13 +125,31 @@
 }
 
 body {
-  background-color: white;
+  /* background-color: white; */
   color: theme('colors.gray.900');
   font-family: var(--font-sans);
-  font-feature-settings: 'cv11', 'ss01';
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
+
+  background-image:
+    url('./assets/saas_hero_background.svg'),
+    radial-gradient(
+      circle at top right,
+      rgba(79,70,229,0.08),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at bottom left,
+      rgba(124,58,237,0.06),
+      transparent 35%
+    ),
+    linear-gradient(
+      to bottom,
+      #ffffff,
+      #f8fafc
+    );
+
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: cover;
 }
 
 html {
@@ -305,6 +323,7 @@ p {
 /* Premium gradient mesh - subtle organic feel */
 .bg-mesh-gradient {
   background: 
+    url('./assets/saas_hero_background.svg') center top / cover no-repeat,
     radial-gradient(at 27% 37%, rgba(79, 70, 229, 0.06) 0px, transparent 50%),
     radial-gradient(at 97% 21%, rgba(124, 58, 237, 0.04) 0px, transparent 50%),
     radial-gradient(at 52% 99%, rgba(79, 70, 229, 0.03) 0px, transparent 50%),
@@ -368,3 +387,4 @@ p {
 .animation-delay-600 {
   animation-delay: 600ms;
 }
+

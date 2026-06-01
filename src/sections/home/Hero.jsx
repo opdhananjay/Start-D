@@ -57,8 +57,8 @@ const Hero = () => {
               transition={{ duration: 0.4, delay: 0.1 }}
               className="text-[2.5rem] sm:text-5xl lg:text-[3.25rem] font-bold leading-[1.1] tracking-tight text-gray-900 mb-6"
             >
-              Build software that{' '}
-              <span className="text-primary-600">scales</span> with your business
+               Custom Software Built Around{' '}
+              <span className="text-primary-600">Your Business</span>
             </motion.h1>
 
             {/* Subheadline */}
@@ -68,8 +68,9 @@ const Hero = () => {
               transition={{ duration: 0.4, delay: 0.2 }}
               className="text-lg text-gray-600 mb-10 leading-relaxed"
             >
-              We design and develop modern software products — from SaaS platforms 
-              to business automation systems — built for performance and growth.
+              We help startups and growing businesses build web applications,
+              SaaS platforms, CRM systems, and automation tools that simplify
+              operations, improve productivity, and support long-term growth.
             </motion.p>
 
             {/* CTA Buttons */}
@@ -86,16 +87,16 @@ const Hero = () => {
                 Start a project
                 <ArrowRight className="w-4 h-4" />
               </Link>
-              <Link
+              {/* <Link
                 to="/portfolio"
                 className="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold text-gray-700 bg-white border border-gray-200 rounded-lg hover:bg-gray-50 hover:border-gray-300 transition-all duration-200"
               >
                 View our work
-              </Link>
+              </Link> */}
             </motion.div>
 
             {/* Trust indicators */}
-            <motion.div
+            {/* <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.4, delay: 0.5 }}
@@ -107,7 +108,7 @@ const Hero = () => {
                   <span key={idx} className="text-sm font-medium text-gray-400">{item}</span>
                 ))}
               </div>
-            </motion.div>
+            </motion.div> */}
           </div>
 
           {/* ==================== RIGHT CONTENT - DASHBOARD MOCKUP ==================== */}
@@ -128,7 +129,7 @@ const Hero = () => {
                 </div>
                 <div className="flex-1 flex justify-center">
                   <div className="px-3 py-1 rounded-md bg-white border border-gray-200 text-xs text-gray-500">
-                    analytics.nebulasoft.com
+                    analytics.anjayasystems.com
                   </div>
                 </div>
               </div>

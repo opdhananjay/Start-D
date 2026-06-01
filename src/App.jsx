@@ -3,7 +3,7 @@
  * APP.JSX - Main Application Entry Point
  * ============================================================================
  * 
- * This is the root component of the NebulaSoft website.
+ * This is the root component of the Anjaya Systems website.
  * It sets up:
  * - React Router for client-side navigation
  * - Layout wrapper that includes Navbar and Footer

@@ -29,7 +29,7 @@ const CTA = () => {
             transition={{ duration: 0.4, delay: 0.05 }}
             className="text-3xl sm:text-[2.5rem] font-bold text-white mb-5 tracking-tight leading-tight"
           >
-            Ready to build something?
+            Let's Discuss Your Software Requirements
           </motion.h2>
 
           {/* Subheadline */}
@@ -40,8 +40,9 @@ const CTA = () => {
             transition={{ duration: 0.4, delay: 0.1 }}
             className="text-base text-gray-400 mb-8 leading-relaxed"
           >
-            Whether you need a custom app, SaaS platform, or business automation — 
-            let's talk about your project. No pressure, just a conversation.
+              Whether you're planning a new software product, improving an existing system,
+              or looking to automate business processes, we're here to help you find the
+              right solution.
           </motion.p>
 
           {/* Button */}
@@ -55,7 +56,7 @@ const CTA = () => {
               to="/contact"
               className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-gray-900 bg-white rounded-lg hover:bg-gray-100 transition-all duration-200"
             >
-              Get free consultation
+              Schedule Free Consultation
               <ArrowRight className="w-4 h-4" />
             </Link>
           </motion.div>
@@ -68,7 +69,7 @@ const CTA = () => {
             transition={{ duration: 0.4, delay: 0.2 }}
             className="mt-6 text-gray-500 text-xs"
           >
-            No commitment required • Free 30-minute consultation
+            Free consultation • Direct developer communication • No obligation
           </motion.p>
         </motion.div>
       </div>

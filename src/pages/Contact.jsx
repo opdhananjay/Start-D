@@ -30,6 +30,7 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import emailjs from '@emailjs/browser';
 import { 
   Mail, 
   Phone, 
@@ -119,6 +120,10 @@ const FAQItem = ({ faq, isOpen, onClick }) => {
 };
 
 const Contact = () => {
+  const emailJsServiceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+  const emailJsTemplateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+  const emailJsPublicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -129,6 +134,7 @@ const Contact = () => {
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState('');
   const [openFAQ, setOpenFAQ] = useState(null);
 
   const handleChange = (e) => {
@@ -154,17 +160,60 @@ const Contact = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setSubmitError('');
+
     const validationErrors = validateForm();
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
       return;
     }
 
+    if (!emailJsServiceId || !emailJsTemplateId || !emailJsPublicKey) {
+      setSubmitError('Email service is not configured. Please add EmailJS environment variables.');
+      return;
+    }
+
     setIsSubmitting(true);
-    // Simulate form submission
-    await new Promise(resolve => setTimeout(resolve, 2000));
-    setIsSubmitting(false);
-    setIsSubmitted(true);
+
+    try {
+      const selectedProjectType = projectTypes.find((item) => item.value === formData.projectType);
+
+      await emailjs.send(
+        emailJsServiceId,
+        emailJsTemplateId,
+        {
+          // Common EmailJS variable naming styles for maximum template compatibility
+          from_name: formData.name,
+          from_email: formData.email,
+          company_name: formData.company || 'Not provided',
+          project_type: formData.projectType,
+          project_type_label: selectedProjectType?.label || formData.projectType,
+          message: formData.message,
+          submitted_at: new Date().toLocaleString(),
+          reply_to: formData.email,
+          name: formData.name,
+          email: formData.email,
+          company: formData.company || 'Not provided',
+          projectType: formData.projectType,
+        },
+        {
+          publicKey: emailJsPublicKey,
+        }
+      );
+
+      setIsSubmitted(true);
+      setFormData({
+        name: '',
+        email: '',
+        company: '',
+        projectType: '',
+        message: '',
+      });
+    } catch (error) {
+      setSubmitError('Failed to send message. Please try again in a moment.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -262,6 +311,12 @@ const Contact = () => {
                       <h2 className="text-2xl font-semibold text-gray-900 mb-6">
                         Tell Us About Your Project
                       </h2>
+
+                      {submitError && (
+                        <div className="mb-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+                          {submitError}
+                        </div>
+                      )}
                       
                       <div className="grid sm:grid-cols-2 gap-6 mb-6">
                         <Input

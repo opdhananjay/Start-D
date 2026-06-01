@@ -3,7 +3,7 @@
  * SERVICES.JSX - Services Page
  * ============================================================================
  * 
- * Displays all services offered by NebulaSoft with detailed information.
+ * Displays all services offered by Anjaya Systems with detailed information.
  * 
  * PAGE STRUCTURE:
  * 1. Hero Section - Page title and introduction
@@ -122,12 +122,12 @@ const ServiceSection = ({ service, index, isReversed }) => {
             </div>
 
             {/* Industries */}
-            <div className="mb-6">
+            {/* <div className="mb-6">
               <h4 className="text-sm text-gray-900 font-semibold mb-2">Industries Served</h4>
               <p className="text-gray-500 text-xs">
                 {service.industries.join(' • ')}
               </p>
-            </div>
+            </div> */}
 
             {/* CTA */}
             <Link
@@ -170,46 +170,51 @@ const Services = () => {
     <div className="pt-16">
       {/* Hero Section */}
       <section className="py-20 relative overflow-hidden">
-        {/* Premium background layers */}
-        <div className="absolute inset-0 bg-section-subtle" />
-        <div className="absolute inset-0 bg-grid-pattern opacity-25" />
-        
-        {/* Organic gradient accents */}
-        <div className="absolute top-[10%] right-[-5%] w-[450px] h-[450px] bg-gradient-to-bl from-primary-100/30 via-primary-50/10 to-transparent rounded-full blur-3xl" />
-        <div className="absolute bottom-[-30%] left-[20%] w-[300px] h-[300px] bg-gradient-to-t from-violet-50/25 via-transparent to-transparent rounded-full blur-3xl" />
-        
-        <div className="container-custom relative z-10">
-          <div className="max-w-3xl mx-auto text-center">
-            <motion.span
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="inline-block px-3 py-1 mb-5 text-xs font-semibold uppercase tracking-wider rounded-full bg-primary-50 text-primary-600 border border-primary-100"
-            >
-              Services
-            </motion.span>
-            
-            <motion.h1
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.05 }}
-              className="text-[2.5rem] sm:text-5xl font-bold text-gray-900 mb-5 tracking-tight leading-tight"
-            >
-              End-to-end{' '}
-              <span className="text-primary-600">software solutions</span>
-            </motion.h1>
-            
-            <motion.p
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 }}
-              className="text-base text-gray-600 leading-relaxed max-w-2xl mx-auto"
-            >
-              From SaaS platforms to business automation, we provide comprehensive 
-              software development services tailored to your needs.
-            </motion.p>
-          </div>
+      {/* Background */}
+      <div className="absolute inset-0 bg-section-subtle" />
+      <div className="absolute inset-0 bg-grid-pattern opacity-20" />
+
+      {/* Gradient Accents */}
+      <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-gradient-to-bl from-primary-100/30 to-transparent rounded-full blur-3xl" />
+      <div className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-gradient-to-tr from-violet-100/20 to-transparent rounded-full blur-3xl" />
+
+      <div className="container-custom relative z-10">
+        <div className="max-w-3xl mx-auto text-center">
+
+          <motion.span
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="inline-flex items-center px-3 py-1 mb-5 text-xs font-semibold uppercase tracking-wider rounded-full bg-primary-50 text-primary-600 border border-primary-100"
+          >
+            Our Services
+          </motion.span>
+
+          <motion.h1
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.05 }}
+            className="text-[2.5rem] sm:text-5xl font-bold text-gray-900 mb-6 tracking-tight leading-tight"
+          >
+            Software
+            <span className="block text-primary-600">
+              Built Around Your Business
+            </span>
+          </motion.h1>
+
+          <motion.p
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1 }}
+            className="text-lg text-gray-600 leading-relaxed max-w-2xl mx-auto"
+          >
+            We help startups and growing businesses build custom software,
+            SaaS products, CRM systems, web applications, and automation
+            solutions that improve efficiency and support long-term growth.
+          </motion.p>
+
         </div>
-      </section>
+      </div>
+    </section>
 
       {/* Quick Navigation */}
       <section className="py-3 border-y border-gray-200/80 bg-white/90 backdrop-blur-md sticky top-16 z-30">

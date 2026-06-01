@@ -91,19 +91,21 @@ const About = () => {
               </h2>
               <div className="space-y-4 text-gray-600 text-sm leading-relaxed">
                 <p>
-                  NebulaSoft was started in 2024 by software engineers with 3+ years 
-                  of professional experience building web and mobile applications at 
-                  various startups.
+                  At Anjaya Systems, we help businesses turn ideas into reliable digital
+                  solutions. Our focus is on building software that streamlines operations,
+                  improves productivity, and supports business growth.
                 </p>
+
                 <p>
-                  We saw firsthand how many businesses struggle to find reliable developers 
-                  who actually deliver quality work on time. Too many projects end up 
-                  over budget, delayed, or abandoned halfway through.
+                  We work closely with our clients to understand their challenges,
+                  requirements, and goals before designing solutions that fit their
+                  unique needs.
                 </p>
+
                 <p>
-                  We started NebulaSoft to be the development partner we wish we had — 
-                  technically skilled, communicative, and genuinely invested in our 
-                  clients' success.
+                  From custom software and web applications to SaaS platforms and business
+                  automation systems, we are committed to delivering practical solutions
+                  that provide long-term value.
                 </p>
               </div>
             </motion.div>
@@ -134,113 +136,74 @@ const About = () => {
       </section>
 
       {/* Founders Section */}
-      <section className="py-24 relative overflow-hidden">
-        <div className="absolute inset-0 bg-section-warm" />
-        <div className="absolute inset-0 bg-dot-pattern opacity-20" />
-        <div className="absolute bottom-0 left-[10%] w-[350px] h-[350px] bg-gradient-to-t from-primary-50/20 via-transparent to-transparent rounded-full blur-3xl" />
-        
-        <div className="container-custom relative z-10">
-          <SectionHeading
-            badge="Team"
-            title="Meet the founders"
-            subtitle="The engineers behind NebulaSoft"
-          />
 
-          <div className="grid md:grid-cols-2 gap-6 max-w-3xl mx-auto">
-            {founders.map((founder, index) => (
-              <motion.div
-                key={founder.name}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: index * 0.05 }}
-              >
-                <div className="bg-white rounded-xl border border-gray-200/80 p-7 text-center h-full transition-all duration-200 hover:shadow-[0_4px_16px_-4px_rgba(0,0,0,0.08)] hover:border-gray-300/80">
-                  {/* Avatar */}
-                  <div className="w-16 h-16 mx-auto mb-5 rounded-full bg-primary-600 flex items-center justify-center">
-                    <span className="text-xl font-bold text-white">
-                      {founder.name.split(' ').map(n => n[0]).join('')}
-                    </span>
-                  </div>
-                  
-                  <h3 className="text-lg font-semibold text-gray-900 mb-1">
-                    {founder.name}
-                  </h3>
-                  <p className="text-sm text-primary-600 mb-4">{founder.role}</p>
-                  <p className="text-sm text-gray-600 mb-5 leading-relaxed">{founder.bio}</p>
-                  
-                  {/* Social Links */}
-                  <div className="flex justify-center gap-2">
-                    <a
-                      href={founder.linkedin}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-8 h-8 rounded-lg bg-gray-100 flex items-center justify-center text-gray-500 hover:text-gray-900 hover:bg-gray-200 transition-all"
-                    >
-                      <Briefcase className="w-4 h-4" />
-                    </a>
-                    <a
-                      href={founder.twitter}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-8 h-8 rounded-lg bg-gray-100 flex items-center justify-center text-gray-500 hover:text-gray-900 hover:bg-gray-200 transition-all"
-                    >
-                      <MessageCircle className="w-4 h-4" />
-                    </a>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
+      {/* 
+      
+      */}
+
+      
+
+
+{/* Mission & Vision */}
+<section className="py-24 bg-white relative overflow-hidden">
+  <div className="absolute inset-0 bg-grid-pattern opacity-25" />
+  <div className="absolute top-[50%] right-[-10%] w-[400px] h-[400px] bg-gradient-to-l from-violet-50/25 via-transparent to-transparent rounded-full blur-3xl" />
+
+  <div className="container-custom relative z-10">
+    <div className="grid md:grid-cols-2 gap-6">
+
+      {/* Mission */}
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+      >
+        <div className="bg-white rounded-xl border border-gray-200/80 p-7 h-full transition-all duration-200 hover:shadow-[0_4px_16px_-4px_rgba(0,0,0,0.08)] hover:border-gray-300/80">
+          <div className="w-10 h-10 rounded-lg bg-gray-100 flex items-center justify-center mb-5">
+            <Target className="w-5 h-5 text-gray-600" />
           </div>
+
+          <h3 className="text-xl font-semibold text-gray-900 mb-3 tracking-tight">
+            Our Mission
+          </h3>
+
+          <p className="text-sm text-gray-600 leading-relaxed">
+            To help businesses build reliable software solutions that improve
+            efficiency, simplify operations, and support sustainable growth.
+            We focus on delivering practical technology that creates real
+            business value.
+          </p>
         </div>
-      </section>
+      </motion.div>
 
-      {/* Mission & Vision */}
-      <section className="py-24 bg-white relative overflow-hidden">
-        <div className="absolute inset-0 bg-grid-pattern opacity-25" />
-        <div className="absolute top-[50%] right-[-10%] w-[400px] h-[400px] bg-gradient-to-l from-violet-50/25 via-transparent to-transparent rounded-full blur-3xl" />
-        
-        <div className="container-custom relative z-10">
-          <div className="grid md:grid-cols-2 gap-6">
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-            >
-              <div className="bg-white rounded-xl border border-gray-200/80 p-7 h-full transition-all duration-200 hover:shadow-[0_4px_16px_-4px_rgba(0,0,0,0.08)] hover:border-gray-300/80">
-                <div className="w-10 h-10 rounded-lg bg-gray-100 flex items-center justify-center mb-5">
-                  <Target className="w-5 h-5 text-gray-600" />
-                </div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-3 tracking-tight">Our Mission</h3>
-                <p className="text-sm text-gray-600 leading-relaxed">
-                  To be the reliable tech partner that startups and growing businesses 
-                  actually deserve. We build software that works, communicate honestly, 
-                  and treat every project like it's our own.
-                </p>
-              </div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.05 }}
-            >
-              <div className="bg-white rounded-xl border border-gray-200/80 p-7 h-full transition-all duration-200 hover:shadow-[0_4px_16px_-4px_rgba(0,0,0,0.08)] hover:border-gray-300/80">
-                <div className="w-10 h-10 rounded-lg bg-gray-100 flex items-center justify-center mb-5">
-                  <Eye className="w-5 h-5 text-gray-600" />
-                </div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-3 tracking-tight">Our Vision</h3>
-                <p className="text-sm text-gray-600 leading-relaxed">
-                  To grow into a trusted software engineering company known for 
-                  technical excellence and genuine client partnerships. We're building 
-                  this one great project at a time.
-                </p>
-              </div>
-            </motion.div>
+      {/* Vision */}
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ delay: 0.05 }}
+      >
+        <div className="bg-white rounded-xl border border-gray-200/80 p-7 h-full transition-all duration-200 hover:shadow-[0_4px_16px_-4px_rgba(0,0,0,0.08)] hover:border-gray-300/80">
+          <div className="w-10 h-10 rounded-lg bg-gray-100 flex items-center justify-center mb-5">
+            <Eye className="w-5 h-5 text-gray-600" />
           </div>
+
+          <h3 className="text-xl font-semibold text-gray-900 mb-3 tracking-tight">
+            Our Vision
+          </h3>
+
+          <p className="text-sm text-gray-600 leading-relaxed">
+            To become a trusted software development partner for businesses
+            looking to build modern digital solutions and transform their
+            operations through technology.
+          </p>
         </div>
-      </section>
+      </motion.div>
+
+    </div>
+  </div>
+</section>
+
 
       {/* Values Section */}
       <section className="py-24 relative overflow-hidden">
@@ -323,7 +286,7 @@ const About = () => {
         <div className="container-custom">
           <SectionHeading
             badge="Our Journey"
-            title="The NebulaSoft Story"
+            title="The Anjaya Systems Story"
             subtitle="Key milestones in our growth"
           />
 

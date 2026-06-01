@@ -34,7 +34,7 @@ const Layout = () => {
   const location = useLocation();
 
   return (
-    <div className="min-h-screen bg-white text-gray-900 overflow-x-hidden">
+    <div className="min-h-screen bg-transparent text-gray-900 overflow-x-hidden">
       {/* Sticky navigation bar */}
       <Navbar />
       

@@ -2,13 +2,13 @@
  * ============================================================================
  * SITEDATA.JS - Centralized Data Store
  * ============================================================================
- * 
+ *
  * This file contains all static content and configuration data for the website.
  * Centralizing data here makes it easy to:
  * - Update content without touching component code
  * - Maintain consistency across pages
  * - Potentially connect to a CMS in the future
- * 
+ *
  * SECTIONS:
  * 1. Company Info - Basic company details
  * 2. Navigation Links - Header/Footer navigation
@@ -18,7 +18,7 @@
  * 6. FAQs - Frequently asked questions
  * 7. Technologies - Tech stack list
  * 8. Why Choose Us - Value propositions
- * 
+ *
  * ICONS:
  * Icons are stored as string names (e.g., "Code2") and mapped to
  * actual Lucide React components in the consuming components.
@@ -30,15 +30,15 @@
 // =============================================================================
 // Basic company details used across the site (footer, contact, meta tags)
 export const companyInfo = {
-  name: "NebulaSoft",
-  tagline: "Building Reliable Software for Modern Businesses",
+  name: "Anjaya Systems",
+  tagline: "Software Solutions for Growing Businesses",
   description:
-    "We're a software development startup based in Mumbai, focused on building modern web applications, SaaS platforms, and business software for startups and growing companies. We care about clean code, scalable architecture, and building products that actually solve business problems.",
-  email: "hello@nebulasoft.in",
-  phone: "+91 98204 56789",
+    "Founded by software engineers with experience building business applications across different domains, Anjaya Systems helps businesses transform ideas into reliable software solutions. From custom business software and SaaS products to automation tools and web applications, we focus on building practical solutions that create real value.",
+  email: "contactus@anjayasystems.com",
+  phone: "8104773690",
   location: "Mumbai, India",
   founded: 2024,
-  website: "https://nebulasoft.in",
+  website: "https://anjayasystems.com",
 };
 
 // =============================================================================
@@ -59,17 +59,17 @@ export const navLinks = [
 export const socialLinks = [
   {
     name: "LinkedIn",
-    url: "https://linkedin.com/company/nebulasoft",
+    url: "https://linkedin.com/company/anjayasystems",
     icon: "Linkedin",
   },
   {
     name: "GitHub",
-    url: "https://github.com/nebulasoft",
+    url: "https://github.com/anjayasystems",
     icon: "Github",
   },
   {
     name: "Instagram",
-    url: "https://instagram.com/nebulasoft",
+    url: "https://instagram.com/anjayasystems",
     icon: "Instagram",
   },
 ];
@@ -82,133 +82,121 @@ export const socialLinks = [
 export const services = [
   {
     id: 1,
-    title: "Custom Software Development",
+    title: "Custom Business Software",
     shortDescription:
-      "Custom-built software designed around your business workflows and goals.",
+      "Software built around your business processes and daily operations.",
     description:
-      "We build scalable web applications and internal systems tailored to your operations. From dashboards to business platforms, we focus on clean architecture, performance, and long-term maintainability.",
+      "We develop custom software solutions that help businesses manage operations, employees, customers, data, and workflows more efficiently. Every solution is designed specifically for your business requirements.",
     icon: "Code2",
     technologies: ["React", "Node.js", "PostgreSQL", "AWS"],
     benefits: [
-      "Tailored to your business needs",
-      "Scalable architecture",
-      "Clean and maintainable code",
+      "Built around your workflow",
+      "Improved operational efficiency",
+      "Scalable and maintainable",
       "Long-term support",
     ],
     industries: [
       "Startups",
       "SMEs",
+      "Healthcare",
       "Operations Teams",
       "Growing Businesses",
     ],
   },
-
   {
     id: 2,
     title: "SaaS Development",
     shortDescription:
-      "Launch scalable SaaS platforms with modern architecture and subscription workflows.",
+      "Build and launch SaaS products with modern technologies.",
     description:
-      "We help founders and businesses build SaaS products with authentication, billing systems, dashboards, APIs, and scalable infrastructure.",
+      "We help founders and businesses turn ideas into SaaS products. From MVP development to production-ready platforms, we build secure, scalable applications that support long-term growth.",
     icon: "Cloud",
-    technologies: ["React", "Node.js", "MongoDB", "Stripe", "AWS"],
+    technologies: ["React", "Node.js", "MongoDB", "AWS"],
     benefits: [
-      "Scalable SaaS architecture",
-      "Subscription workflows",
       "Fast MVP development",
-      "Secure infrastructure",
+      "Subscription-ready systems",
+      "Scalable architecture",
+      "Cloud deployment",
     ],
-    industries: ["Startups", "B2B SaaS", "Product Companies"],
+    industries: ["Startups", "Product Companies", "B2B Businesses"],
   },
-
   {
     id: 3,
     title: "CRM & ERP Systems",
     shortDescription:
-      "Business management systems that improve operations and reduce manual work.",
+      "Centralized systems for managing customers, operations, and business processes.",
     description:
-      "We develop custom CRM and ERP platforms that help businesses manage customers, operations, inventory, and workflows efficiently.",
+      "We build CRM and ERP solutions that help businesses manage customers, inventory, sales, employees, and operations from a single platform.",
     icon: "Users",
     technologies: ["React", "Node.js", "PostgreSQL"],
     benefits: [
-      "Centralized operations",
+      "Centralized business management",
       "Automated workflows",
+      "Better reporting",
       "Improved productivity",
-      "Business insights",
     ],
-    industries: ["Retail", "Operations", "Logistics", "Sales Teams"],
+    industries: [
+      "Retail",
+      "Manufacturing",
+      "Healthcare",
+      "Logistics",
+      "Sales Teams",
+    ],
   },
-
   {
     id: 4,
-    title: "Web Applications",
+    title: "Web Application",
     shortDescription:
-      "Modern, fast, and scalable web applications built for real business use.",
+      "Modern web applications designed for performance and business growth.",
     description:
-      "We create responsive web applications with clean UI and strong backend systems optimized for speed, scalability, and user experience.",
+      "We create secure and scalable web applications that help businesses deliver better experiences to customers, employees, and partners.",
     icon: "Globe",
     technologies: ["React", "Tailwind CSS", "Node.js"],
     benefits: [
       "Responsive design",
       "Fast performance",
-      "Modern UI/UX",
-      "SEO-friendly structure",
+      "Secure architecture",
+      "Easy maintenance",
     ],
-    industries: ["All Industries"],
+    industries: ["Startups", "SMEs", "Healthcare", "Education", "Finance"],
   },
-
   {
     id: 5,
     title: "Mobile App Development",
-    shortDescription:
-      "Cross-platform mobile applications for Android and iOS.",
+    shortDescription: "Cross-platform mobile applications for Android and iOS.",
     description:
-      "We build modern mobile apps using React Native that help businesses connect with users on mobile platforms efficiently.",
+      "We build mobile applications that help businesses reach customers, improve engagement, and provide services on the go.",
     icon: "Smartphone",
     technologies: ["React Native", "Expo", "Firebase"],
     benefits: [
+      "Android & iOS support",
       "Single codebase",
-      "Fast development",
-      "Native-like performance",
-      "Push notifications",
+      "Faster development",
+      "Easy maintenance",
     ],
-    industries: ["Startups", "E-commerce", "Service Businesses"],
+    industries: ["Startups", "E-commerce", "Healthcare", "Service Businesses"],
   },
-
   {
     id: 6,
-    title: "Business Automation",
-    shortDescription:
-      "Automate repetitive tasks and improve operational efficiency.",
-    description:
-      "We help businesses reduce manual work using automation systems, workflow integrations, dashboards, and internal tools.",
-    icon: "Workflow",
-    technologies: ["Node.js", "Python", "n8n"],
-    benefits: [
-      "Reduced manual tasks",
-      "Improved efficiency",
-      "Faster workflows",
-      "Operational clarity",
-    ],
-    industries: ["Operations", "Sales", "Administration"],
-  },
-
-  {
-    id: 7,
     title: "API Development & Integrations",
     shortDescription:
-      "Secure APIs and integrations for scalable business systems.",
+      "Connect systems, applications, and third-party services seamlessly.",
     description:
-      "We design reliable APIs and third-party integrations for web apps, mobile apps, SaaS products, and automation systems.",
+      "We build secure APIs and integrations that allow different applications, software platforms, and business systems to communicate efficiently.",
     icon: "Webhook",
     technologies: ["REST API", "GraphQL", "Node.js"],
     benefits: [
-      "Secure architecture",
-      "Third-party integrations",
-      "Scalable backend systems",
-      "Well-structured APIs",
+      "System integrations",
+      "Secure data exchange",
+      "Scalable architecture",
+      "Reliable performance",
     ],
-    industries: ["SaaS", "Web Applications", "Internal Platforms"],
+    industries: [
+      "SaaS Platforms",
+      "Web Applications",
+      "Healthcare",
+      "Enterprise Systems",
+    ],
   },
 ];
 
@@ -236,47 +224,46 @@ export const stats = [
   },
 ];
 
-// Why Choose Us
 export const whyChooseUs = [
   {
-    title: "Modern Tech Stack",
+    title: "Direct Developer Communication",
     description:
-      "We build applications using modern technologies focused on scalability, speed, and maintainability.",
-    icon: "Cpu",
-  },
-
-  {
-    title: "Direct Communication",
-    description:
-      "You work directly with the developers building your product. Faster communication and fewer misunderstandings.",
+      "Work directly with the developers building your software. Clear communication means faster decisions and better results.",
     icon: "MessageCircle",
   },
 
   {
-    title: "Clean Architecture",
+    title: "Solutions Built Around Your Business",
     description:
-      "We focus on maintainable codebases and scalable systems that continue working as your business grows.",
+      "We don't believe in one-size-fits-all software. Every solution is designed around your processes, goals, and requirements.",
     icon: "Code2",
   },
 
   {
-    title: "Fast Execution",
+    title: "Modern & Scalable Technology",
     description:
-      "Small focused team means quicker decision-making and faster delivery cycles.",
+      "We use modern technologies and development practices to build secure, reliable, and scalable applications.",
+    icon: "Cpu",
+  },
+
+  {
+    title: "Transparent Development Process",
+    description:
+      "Regular updates, clear timelines, and complete visibility throughout the development journey.",
     icon: "Zap",
   },
 
   {
-    title: "Startup-Friendly",
+    title: "Startup & Business Friendly",
     description:
-      "We understand startup budgets and help businesses launch products efficiently without unnecessary complexity.",
+      "Whether you're launching a startup or improving existing operations, we focus on practical solutions that deliver value.",
     icon: "Rocket",
   },
 
   {
     title: "Long-Term Support",
     description:
-      "We continue supporting and improving your systems after launch.",
+      "Our relationship doesn't end after deployment. We continue to support, maintain, and improve your software as your business grows.",
     icon: "HeartHandshake",
   },
 ];
@@ -284,76 +271,90 @@ export const whyChooseUs = [
 // Company Values
 export const companyValues = [
   {
-    title: "Quality First",
-    description: "We focus on writing clean, maintainable code that works reliably.",
-    icon: "Award"
+    title: "Honest Communication",
+    description:
+      "We believe in clear communication, realistic expectations, and keeping clients informed throughout every stage of the project.",
+    icon: "Eye",
   },
   {
-    title: "Transparency",
-    description: "Clear communication and honest project updates throughout.",
-    icon: "Eye"
+    title: "Quality & Reliability",
+    description:
+      "We focus on building reliable software solutions that businesses can depend on every day.",
+    icon: "Award",
   },
   {
-    title: "Reliability",
-    description: "We deliver what we commit to and meet our deadlines.",
-    icon: "CheckCircle"
+    title: "Business-Focused Solutions",
+    description:
+      "Technology should solve real business problems. We build software that creates measurable value and improves operations.",
+    icon: "CheckCircle",
   },
   {
-    title: "Continuous Learning",
-    description: "We stay updated with modern technologies and best practices.",
-    icon: "TrendingUp"
-  }
+    title: "Long-Term Partnerships",
+    description:
+      "Our goal is not just delivering projects but building lasting relationships with the businesses we work with.",
+    icon: "Users",
+  },
+  {
+    title: "Continuous Improvement",
+    description:
+      "We constantly learn, improve our processes, and adopt modern technologies to deliver better solutions.",
+    icon: "TrendingUp",
+  },
+  {
+    title: "Ownership & Accountability",
+    description:
+      "We take responsibility for the quality, performance, and success of every project we deliver.",
+    icon: "Lightbulb",
+  },
 ];
-
-// Development Process
 export const developmentProcess = [
   {
     step: 1,
-    title: "Discovery",
+    title: "Requirement Discussion",
     description:
-      "Understanding your business goals, workflows, and requirements.",
+      "We start by understanding your business, challenges, goals, and project requirements.",
   },
 
   {
     step: 2,
-    title: "Planning",
+    title: "Planning & Proposal",
     description:
-      "Creating technical plans, architecture, and delivery roadmap.",
+      "We define the project scope, features, timeline, and development approach.",
   },
 
   {
     step: 3,
-    title: "UI/UX Design",
+    title: "Design & Prototyping",
     description:
-      "Designing clean and user-friendly interfaces focused on usability.",
+      "We create user-friendly designs and workflows before development begins.",
   },
 
   {
     step: 4,
     title: "Development",
     description:
-      "Building scalable frontend and backend systems with clean code.",
+      "Our team builds the application using modern technologies and best practices.",
   },
 
   {
     step: 5,
-    title: "Testing",
+    title: "Testing & Review",
     description:
-      "Testing functionality, performance, and reliability before launch.",
+      "We thoroughly test the system and review it with you to ensure everything works as expected.",
   },
 
   {
     step: 6,
-    title: "Deployment",
+    title: "Launch",
     description:
-      "Deploying the application securely with production-ready infrastructure.",
+      "The application is deployed and made available for your team or customers.",
   },
 
   {
     step: 7,
-    title: "Support",
+    title: "Ongoing Support",
     description:
-      "Providing updates, maintenance, and long-term technical support.",
+      "We provide maintenance, updates, improvements, and technical support after launch.",
   },
 ];
 
@@ -369,7 +370,7 @@ export const testimonials = [];
     role: "Founder",
     image: "/testimonials/rahul.jpg",
     text:
-      "NebulaSoft helped us build our internal dashboard and order management system. Communication was smooth and the final product worked exactly as expected.",
+      "Anjaya Systems helped us build our internal dashboard and order management system. Communication was smooth and the final product worked exactly as expected.",
     rating: 5,
   },
 ]
@@ -383,12 +384,7 @@ export const projects = [
     category: "SaaS",
     description:
       "A modern analytics dashboard for tracking business performance and operational data.",
-    technologies: [
-      "React",
-      "Node.js",
-      "PostgreSQL",
-      "Chart.js",
-    ],
+    technologies: ["React", "Node.js", "PostgreSQL", "Chart.js"],
   },
 
   {
@@ -397,12 +393,7 @@ export const projects = [
     category: "ERP",
     description:
       "Inventory and operations platform with warehouse tracking and reporting.",
-    technologies: [
-      "React",
-      "Python",
-      "PostgreSQL",
-      "AWS",
-    ],
+    technologies: ["React", "Python", "PostgreSQL", "AWS"],
   },
 
   {
@@ -411,11 +402,7 @@ export const projects = [
     category: "CRM",
     description:
       "Custom CRM system with lead tracking, sales management, and reporting tools.",
-    technologies: [
-      "React",
-      "Node.js",
-      "MongoDB",
-    ],
+    technologies: ["React", "Node.js", "MongoDB"],
   },
 
   {
@@ -424,16 +411,19 @@ export const projects = [
     category: "Automation",
     description:
       "Automation system connecting multiple workflows and reducing repetitive operations.",
-    technologies: [
-      "Node.js",
-      "PostgreSQL",
-      "Docker",
-    ],
+    technologies: ["Node.js", "PostgreSQL", "Docker"],
   },
 ];
 
 // Project Categories
-export const projectCategories = ["All", "SaaS", "CRM", "ERP", "Automation", "Web App"];
+export const projectCategories = [
+  "All",
+  "SaaS",
+  "CRM",
+  "ERP",
+  "Automation",
+  "Web App",
+];
 
 // Founders
 export const founders = [
@@ -441,16 +431,14 @@ export const founders = [
     name: "Arjun Sharma",
     role: "Co-Founder",
     image: "/team/arjun.jpg",
-    bio:
-      "Backend-focused software engineer with experience building scalable business applications and APIs. Interested in clean architecture, performance, and solving real operational problems through software.",
+    bio: "Backend-focused software engineer with experience building scalable business applications and APIs. Interested in clean architecture, performance, and solving real operational problems through software.",
   },
 
   {
     name: "Vikram Patel",
     role: "Co-Founder",
     image: "/team/vikram.jpg",
-    bio:
-      "Full-stack developer working with React, Node.js, and cloud technologies. Focused on building fast, modern applications with clean user experiences and reliable systems.",
+    bio: "Full-stack developer working with React, Node.js, and cloud technologies. Focused on building fast, modern applications with clean user experiences and reliable systems.",
   },
 ];
 
@@ -500,5 +488,5 @@ export const technologies = [
   { name: "Tailwind CSS", category: "Styling" },
   { name: "Python", category: "Backend" },
   { name: "GraphQL", category: "API" },
-  { name: "Firebase", category: "Backend" }
+  { name: "Firebase", category: "Backend" },
 ];

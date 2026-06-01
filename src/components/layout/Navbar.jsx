@@ -29,7 +29,7 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Zap } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { navLinks } from '../../data/siteData';
 import Button from '../ui/Button';
 
@@ -90,12 +90,9 @@ const Navbar = () => {
           <div className="flex items-center justify-between">
             
             {/* LOGO - Links to homepage */}
-            <Link to="/" className="flex items-center gap-2.5 group">
-              <div className="w-8 h-8 rounded-lg bg-primary-600 flex items-center justify-center shadow-sm">
-                <Zap className="w-4 h-4 text-white" />
-              </div>
+            <Link to="/" className="flex items-center gap-2.5 group hover:opacity-80 transition-opacity">
               <span className="text-lg font-semibold text-gray-900 tracking-tight">
-                Nebula<span className="text-primary-600">Soft</span>
+                Anjaya<span className="text-primary-600">Systems</span>
               </span>
             </Link>
 
