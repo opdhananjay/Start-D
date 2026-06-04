@@ -42,6 +42,7 @@ import {
   CheckCircle
 } from 'lucide-react';
 import { services } from '../data/siteData';
+import Seo from '../seo/Seo';
 
 /**
  * ICON MAP
@@ -168,6 +169,18 @@ const ServiceSection = ({ service, index, isReversed }) => {
 const Services = () => {
   return (
     <div className="pt-16">
+      <Seo
+        title="Services"
+        description="Explore Anjaya Systems services including custom software development, SaaS development, CRM and ERP systems, web applications, mobile apps, and API integrations."
+        pathname="/services"
+        keywords={[
+          'custom software development services',
+          'SaaS development services',
+          'CRM and ERP development services',
+          'web application development services',
+          'API development and integrations',
+        ]}
+      />
       {/* Hero Section */}
       <section className="py-20 relative overflow-hidden">
       {/* Background */}

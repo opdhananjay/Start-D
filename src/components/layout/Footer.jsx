@@ -56,6 +56,7 @@ const Footer = () => {
                       href={social.url}
                       target="_blank"
                       rel="noopener noreferrer"
+                      aria-label={`Follow us on ${social.name}`}
                       whileHover={{ scale: 1.05 }}
                       whileTap={{ scale: 0.95 }}
                       className="w-9 h-9 rounded-lg bg-gray-800 flex items-center justify-center text-gray-400 hover:text-white hover:bg-gray-700 transition-all duration-200"
@@ -143,11 +144,11 @@ const Footer = () => {
               © {currentYear} {companyInfo.name}. All rights reserved.
             </p>
             <div className="flex items-center gap-6 text-xs">
-              <Link to="/privacy" className="text-gray-500 hover:text-white transition-colors">
-                Privacy Policy
+              <Link to="/about" className="text-gray-500 hover:text-white transition-colors">
+                About
               </Link>
-              <Link to="/terms" className="text-gray-500 hover:text-white transition-colors">
-                Terms of Service
+              <Link to="/contact" className="text-gray-500 hover:text-white transition-colors">
+                Contact
               </Link>
             </div>
           </div>

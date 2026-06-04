@@ -51,6 +51,7 @@ import Input from '../components/ui/Input';
 import TextArea from '../components/ui/TextArea';
 import Select from '../components/ui/Select';
 import Button from '../components/ui/Button';
+import Seo from '../seo/Seo';
 
 /**
  * SOCIAL ICON MAP
@@ -218,6 +219,17 @@ const Contact = () => {
 
   return (
     <div className="pt-16">
+      <Seo
+        title="Contact"
+        description="Contact Anjaya Systems to discuss your custom software, SaaS, CRM, web app, mobile app, or automation project. Get a free consultation within 24 hours."
+        pathname="/contact"
+        keywords={[
+          'contact software development company',
+          'hire custom software developers',
+          'SaaS development consultation',
+          'CRM development company contact',
+        ]}
+      />
       {/* Hero Section */}
       <section className="py-20 relative overflow-hidden">
         {/* Premium layered background */}
@@ -495,6 +507,7 @@ const Contact = () => {
                           href={social.url}
                           target="_blank"
                           rel="noopener noreferrer"
+                          aria-label={`Visit our ${social.name} profile`}
                           className="w-10 h-10 rounded-lg bg-gray-100 flex items-center justify-center text-gray-500 hover:text-gray-900 hover:bg-gray-200 transition-all"
                         >
                           <IconComponent className="w-5 h-5" />

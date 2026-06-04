@@ -34,7 +34,7 @@ export const companyInfo = {
   tagline: "Software Solutions for Growing Businesses",
   description:
     "Founded by software engineers with experience building business applications across different domains, Anjaya Systems helps businesses transform ideas into reliable software solutions. From custom business software and SaaS products to automation tools and web applications, we focus on building practical solutions that create real value.",
-  email: "contactus@anjayasystems.com",
+  email: "contact@anjayasystems.com",
   phone: "8104773690",
   location: "Mumbai, India",
   founded: 2024,

@@ -14,6 +14,7 @@ import {
 import { Link } from 'react-router-dom';
 import { companyInfo, founders, companyValues, technologies } from '../data/siteData';
 import SectionHeading from '../components/ui/SectionHeading';
+import Seo from '../seo/Seo';
 
 const iconMap = {
   Lightbulb,
@@ -27,6 +28,17 @@ const iconMap = {
 const About = () => {
   return (
     <div className="pt-16">
+      <Seo
+        title="About"
+        description="Learn about Anjaya Systems, a software development company focused on custom software, SaaS, CRM systems, web apps, and automation solutions for growing businesses."
+        pathname="/about"
+        keywords={[
+          'about Anjaya Systems',
+          'software development team',
+          'custom software company Mumbai',
+          'SaaS product development team',
+        ]}
+      />
       {/* Hero Section */}
       <section className="py-20 relative overflow-hidden">
         {/* Premium layered background */}

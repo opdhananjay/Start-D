@@ -22,10 +22,13 @@
  */
 
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
-import { useEffect } from 'react';
-import { AnimatePresence } from 'framer-motion';
+import { Suspense, lazy, useEffect } from 'react';
 import { Layout } from './components/layout';
-import { Home, About, Services, /* Portfolio, */ Contact } from './pages';
+
+const Home = lazy(() => import('./pages/Home'));
+const About = lazy(() => import('./pages/About'));
+const Services = lazy(() => import('./pages/Services'));
+const Contact = lazy(() => import('./pages/Contact'));
 
 /**
  * ScrollToTop Component
@@ -53,18 +56,24 @@ function App() {
   return (
     <Router>
       <ScrollToTop />
-      <Routes>
-        {/* Layout wraps all pages - provides Navbar + Footer */}
-        <Route path="/" element={<Layout />}>
-          {/* index = default route for "/" */}
-          <Route index element={<Home />} />
-          <Route path="about" element={<About />} />
-          <Route path="services" element={<Services />} />
-          {/* Portfolio page - uncomment when ready */}
-          {/* <Route path="portfolio" element={<Portfolio />} /> */}
-          <Route path="contact" element={<Contact />} />
-        </Route>
-      </Routes>
+      <Suspense
+        fallback={
+          <div className="min-h-screen flex items-center justify-center text-gray-600" role="status" aria-live="polite">
+            Loading...
+          </div>
+        }
+      >
+        <Routes>
+          {/* Layout wraps all pages - provides Navbar + Footer */}
+          <Route path="/" element={<Layout />}>
+            {/* index = default route for "/" */}
+            <Route index element={<Home />} />
+            <Route path="about" element={<About />} />
+            <Route path="services" element={<Services />} />
+            <Route path="contact" element={<Contact />} />
+          </Route>
+        </Routes>
+      </Suspense>
     </Router>
   );
 }

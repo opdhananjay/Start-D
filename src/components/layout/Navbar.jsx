@@ -31,7 +31,6 @@ import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import { navLinks } from '../../data/siteData';
-import Button from '../ui/Button';
 
 const Navbar = () => {
   // Track scroll position to change navbar style
@@ -80,6 +79,7 @@ const Navbar = () => {
         initial={{ y: -100 }}
         animate={{ y: 0 }}
         transition={{ duration: 0.4, ease: [0.4, 0, 0.2, 1] }}
+        aria-label="Primary"
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           isScrolled
             ? 'bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-[0_1px_3px_rgba(0,0,0,0.05)] py-3'
@@ -90,7 +90,7 @@ const Navbar = () => {
           <div className="flex items-center justify-between">
             
             {/* LOGO - Links to homepage */}
-            <Link to="/" className="flex items-center gap-2.5 group hover:opacity-80 transition-opacity">
+            <Link to="/" aria-label="Anjaya Systems homepage" className="flex items-center gap-2.5 group hover:opacity-80 transition-opacity">
               <span className="text-lg font-semibold text-gray-900 tracking-tight">
                 Anjaya<span className="text-primary-600">Systems</span>
               </span>
@@ -102,6 +102,7 @@ const Navbar = () => {
                 <Link
                   key={link.name}
                   to={link.path}
+                  aria-current={location.pathname === link.path ? 'page' : undefined}
                   className={`relative px-3.5 py-2 text-[13px] font-medium transition-colors duration-200 rounded-lg ${
                     location.pathname === link.path
                       ? 'text-primary-600 bg-primary-50/60'
@@ -128,6 +129,8 @@ const Navbar = () => {
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               className="lg:hidden p-2 -mr-2 text-gray-500 hover:text-gray-700 transition-colors rounded-lg hover:bg-gray-100"
               aria-label="Toggle menu"
+              aria-expanded={isMobileMenuOpen}
+              aria-controls="mobile-primary-nav"
             >
               {isMobileMenuOpen ? (
                 <X className="w-5 h-5" />
@@ -148,6 +151,7 @@ const Navbar = () => {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             className="fixed inset-0 z-40 lg:hidden pt-16 bg-white"
+            id="mobile-primary-nav"
           >
             <div className="container-custom py-6">
               <div className="flex flex-col gap-1">
@@ -160,6 +164,7 @@ const Navbar = () => {
                   >
                     <Link
                       to={link.path}
+                      aria-current={location.pathname === link.path ? 'page' : undefined}
                       className={`block py-3 px-3 text-base font-medium transition-colors rounded-lg ${
                         location.pathname === link.path
                           ? 'text-primary-600 bg-primary-50'
