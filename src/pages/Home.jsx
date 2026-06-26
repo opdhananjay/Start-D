@@ -2,7 +2,8 @@ import {
   Hero, 
   // Stats, 
   ServicesPreview, 
-  WhyChooseUs, 
+  WhyChooseUs,
+  OngoingProjects,
   // PortfolioPreview, 
   Process, 
   // Testimonials, 
@@ -29,6 +30,7 @@ const Home = () => {
       {/* <Stats /> */}
       <ServicesPreview />
       <WhyChooseUs />
+      <OngoingProjects />
       {/* <PortfolioPreview /> */}
       <Process />
       {/* <Testimonials /> */}

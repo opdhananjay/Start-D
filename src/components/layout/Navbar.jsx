@@ -27,7 +27,7 @@
  */
 
 import { useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import { navLinks } from '../../data/siteData';
@@ -39,6 +39,7 @@ const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   // Current route for active link highlighting
   const location = useLocation();
+  const navigate = useNavigate();
 
   /**
    * SCROLL LISTENER
@@ -72,6 +73,56 @@ const Navbar = () => {
     };
   }, [isMobileMenuOpen]);
 
+  /**
+   * Handle navigation links - supports both page routes and section anchors
+   * Hash links (#section) trigger smooth scroll to element
+   * If on another page, navigates to home first then scrolls
+   * Regular paths use React Router navigation
+   */
+  const handleNavClick = (path, e) => {
+    if (path.startsWith('/#')) {
+      e.preventDefault();
+      const sectionId = path.substring(2); // Remove /#
+      
+      if (location.pathname === '/') {
+        // Already on home page, scroll immediately
+        const element = document.getElementById(sectionId);
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth' });
+        }
+      } else {
+        // On different page, navigate to home with section ID
+        navigate('/', { state: { scrollTo: sectionId } });
+      }
+    }
+  };
+
+  // Handle scrolling when navigating from other pages
+  useEffect(() => {
+    if (location.state?.scrollTo) {
+      // Delay scroll slightly to ensure element is rendered
+      const timer = setTimeout(() => {
+        const element = document.getElementById(location.state.scrollTo);
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth' });
+        }
+      }, 100);
+      return () => clearTimeout(timer);
+    }
+  }, [location.state?.scrollTo]);
+
+  /**
+   * Check if a link is active (for styling)
+   * Hash links are not highlighted as active (smooth scroll navigation)
+   * Only page routes show as active
+   */
+  const isLinkActive = (path) => {
+    if (path.startsWith('/#')) {
+      return false; // Hash links never show as active (smooth scroll)
+    }
+    return location.pathname === path;
+  };
+
   return (
     <>
       {/* ==================== MAIN NAVIGATION BAR ==================== */}
@@ -99,18 +150,35 @@ const Navbar = () => {
             {/* Desktop Navigation */}
             <div className="hidden lg:flex items-center gap-1">
               {navLinks.map((link) => (
-                <Link
-                  key={link.name}
-                  to={link.path}
-                  aria-current={location.pathname === link.path ? 'page' : undefined}
-                  className={`relative px-3.5 py-2 text-[13px] font-medium transition-colors duration-200 rounded-lg ${
-                    location.pathname === link.path
-                      ? 'text-primary-600 bg-primary-50/60'
-                      : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50'
-                  }`}
-                >
-                  {link.name}
-                </Link>
+                <div key={link.name}>
+                  {link.path.startsWith('/#') ? (
+                    // Hash link - smooth scroll
+                    <a
+                      href={link.path}
+                      onClick={(e) => handleNavClick(link.path, e)}
+                      className={`relative px-3.5 py-2 text-[13px] font-medium transition-colors duration-200 rounded-lg cursor-pointer ${
+                        isLinkActive(link.path)
+                          ? 'text-primary-600 bg-primary-50/60'
+                          : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50'
+                      }`}
+                    >
+                      {link.name}
+                    </a>
+                  ) : (
+                    // Page route link
+                    <Link
+                      to={link.path}
+                      aria-current={location.pathname === link.path ? 'page' : undefined}
+                      className={`relative px-3.5 py-2 text-[13px] font-medium transition-colors duration-200 rounded-lg ${
+                        location.pathname === link.path
+                          ? 'text-primary-600 bg-primary-50/60'
+                          : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50'
+                      }`}
+                    >
+                      {link.name}
+                    </Link>
+                  )}
+                </div>
               ))}
             </div>
 
@@ -162,17 +230,33 @@ const Navbar = () => {
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: index * 0.05 }}
                   >
-                    <Link
-                      to={link.path}
-                      aria-current={location.pathname === link.path ? 'page' : undefined}
-                      className={`block py-3 px-3 text-base font-medium transition-colors rounded-lg ${
-                        location.pathname === link.path
-                          ? 'text-primary-600 bg-primary-50'
-                          : 'text-gray-700 hover:text-gray-900 hover:bg-gray-50'
-                      }`}
-                    >
-                      {link.name}
-                    </Link>
+                    {link.path.startsWith('/#') ? (
+                      // Hash link - smooth scroll
+                      <a
+                        href={link.path}
+                        onClick={(e) => handleNavClick(link.path, e)}
+                        className={`block py-3 px-3 text-base font-medium transition-colors rounded-lg cursor-pointer ${
+                          isLinkActive(link.path)
+                            ? 'text-primary-600 bg-primary-50'
+                            : 'text-gray-700 hover:text-gray-900 hover:bg-gray-50'
+                        }`}
+                      >
+                        {link.name}
+                      </a>
+                    ) : (
+                      // Page route link
+                      <Link
+                        to={link.path}
+                        aria-current={location.pathname === link.path ? 'page' : undefined}
+                        className={`block py-3 px-3 text-base font-medium transition-colors rounded-lg ${
+                          location.pathname === link.path
+                            ? 'text-primary-600 bg-primary-50'
+                            : 'text-gray-700 hover:text-gray-900 hover:bg-gray-50'
+                        }`}
+                      >
+                        {link.name}
+                      </Link>
+                    )}
                   </motion.div>
                 ))}
                 

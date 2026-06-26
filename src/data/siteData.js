@@ -45,8 +45,10 @@ export const companyInfo = {
 // NAVIGATION LINKS
 // =============================================================================
 // Used in Navbar and Footer. Path must match routes in App.jsx
+// Note: Paths starting with # are section anchors on the home page (smooth scroll)
 export const navLinks = [
   { name: "Home", path: "/" },
+  { name: "Projects", path: "/#projects" },
   { name: "About", path: "/about" },
   { name: "Services", path: "/services" },
   { name: "Contact", path: "/contact" },
@@ -62,16 +64,11 @@ export const socialLinks = [
     url: "https://linkedin.com/company/anjayasystems",
     icon: "Linkedin",
   },
-  {
-    name: "GitHub",
-    url: "https://github.com/anjayasystems",
-    icon: "Github",
-  },
-  {
-    name: "Instagram",
-    url: "https://instagram.com/anjayasystems",
-    icon: "Instagram",
-  },
+  // {
+  //   name: "Instagram",
+  //   url: "https://instagram.com/anjayasystems",
+  //   icon: "Instagram",
+  // },
 ];
 
 // =============================================================================
@@ -355,6 +352,75 @@ export const developmentProcess = [
     title: "Ongoing Support",
     description:
       "We provide maintenance, updates, improvements, and technical support after launch.",
+  },
+];
+
+// =============================================================================
+// ONGOING PROJECTS
+// =============================================================================
+// Premium showcase of projects currently in active development
+export const ongoingProjects = [
+  {
+    id: 1,
+    name: "Task Tracker",
+    status: "Ongoing Development",
+    shortDescription:
+      "A modern project and task management platform designed to help businesses organize their work, improve team collaboration, and monitor project progress from planning to completion.",
+    fullDescription:
+      "Task Tracker is a comprehensive project management system that enables organizations to manage projects, assign tasks, track development progress, coordinate testing activities, maintain complete task history, and improve communication between developers, testers, managers, and administrators.",
+    liveUrl: "http://tasktracker.anjayasystems.com/",
+    keyFeatures: [
+      {
+        title: "Project Management",
+        description: "Organize and manage multiple projects with centralized information",
+        icon: "FolderOpen",
+      },
+      {
+        title: "Task Assignment",
+        description: "Assign tasks to team members and track progress in real-time",
+        icon: "CheckSquare",
+      },
+      {
+        title: "Team Collaboration",
+        description: "Improve communication between developers, testers, and managers",
+        icon: "Users",
+      },
+      {
+        title: "Development Workflow",
+        description: "Structured workflow ensuring clear development process",
+        icon: "GitBranch",
+      },
+      {
+        title: "Testing Management",
+        description: "Coordinate testing activities and manage test cases",
+        icon: "Zap",
+      },
+      {
+        title: "Activity History",
+        description: "Maintain complete task history and timeline tracking",
+        icon: "Clock",
+      },
+      {
+        title: "Role Management",
+        description: "Organization-based teams with role-based access control",
+        icon: "Shield",
+      },
+      {
+        title: "Real-time Monitoring",
+        description: "Monitor project progress and task status instantly",
+        icon: "Eye",
+      },
+    ],
+    businessBenefits: [
+      "Improve team productivity",
+      "Organize projects efficiently",
+      "Track every stage of development",
+      "Reduce communication gaps",
+      "Maintain complete project history",
+      "Streamline software delivery",
+      "Increase project transparency",
+      "Better collaboration between development and testing teams",
+    ],
   },
 ];
 

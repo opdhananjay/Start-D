@@ -6,3 +6,4 @@ export { default as PortfolioPreview } from './PortfolioPreview';
 export { default as Process } from './Process';
 export { default as Testimonials } from './Testimonials';
 export { default as CTA } from './CTA';
+export { default as OngoingProjects } from './OngoingProjects';
